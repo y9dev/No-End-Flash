@@ -35,9 +35,12 @@ public class ConfigManager {
 			save(CONFIG);
 		}
 		try (Reader reader = new FileReader(filePath.toString())) {
-			CONFIG = GSON.fromJson(reader, Config.class);
+			Config loaded = GSON.fromJson(reader, Config.class);
 
+			// An empty or "null" file parses to null, which would crash the mixin on every tick.
+			CONFIG = loaded != null ? loaded : Config.DEFAULT;
 		} catch (Exception e) {
+			CONFIG = Config.DEFAULT;
 			NoEndFlash.LOGGER.error("Config error: ConfigManager#load - " + e.getMessage());
 		}
 	}

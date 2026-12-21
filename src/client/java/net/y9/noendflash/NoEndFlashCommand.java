@@ -23,8 +23,8 @@ public class NoEndFlashCommand {
 	private static int handleHelp(CommandContext<FabricClientCommandSource> context) {
 		context.getSource()
 				.sendFeedback(Component.literal("Actual commands:\n")
-						.append(Component.literal("/status - Displays current status of End Flashes\n"))
-						.append(Component.literal("/toggle - Toggles current status of End Flashes")));
+						.append(Component.literal("/noendflash status - Displays current status of End Flashes\n"))
+						.append(Component.literal("/noendflash toggle - Toggles current status of End Flashes")));
 		return 1;
 	}
 
@@ -57,7 +57,7 @@ public class NoEndFlashCommand {
 				? Component.literal("Enabled").withStyle(Style.EMPTY.withColor(ChatFormatting.GREEN))
 				: Component.literal("Disabled").withStyle(Style.EMPTY.withColor(ChatFormatting.RED));
 
-		context.getSource().sendFeedback(Component.literal("End Flashess: ").append(statusComponent));
+		context.getSource().sendFeedback(Component.literal("End Flashes: ").append(statusComponent));
 		return 1;
 	}
 }
